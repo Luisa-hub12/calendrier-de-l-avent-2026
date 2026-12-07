@@ -4,7 +4,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.LocalDateTime;
 
 class WorkshopTest {
     private static final String TIKO = "Tiko";
@@ -48,10 +51,19 @@ class WorkshopTest {
     }
     @Test 
     void should_be_a_good_hours() {
+        var before = java.time.LocalDateTime.now();
         workshop.login(BRUM);
         workshop.assemble(BRUM, 2, "traîneau");
         workshop.logout(BRUM);
 
+        var after = LocalDateTime.now();
 
+        for (var event : workshop.events()) {
+            var heure = event.timestamp();
+
+            // L'heure ne doit pas être avant "before", ni après "after"
+            assertFalse(heure.isBefore(before));
+            assertFalse(heure.isAfter(after));
+        }
     }
 }
