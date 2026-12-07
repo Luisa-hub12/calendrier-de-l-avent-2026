@@ -47,6 +47,11 @@ class WorkshopTest {
         assertTrue(lines.get(2).contains("Tiko s’est déconnecté"));
     }
     @Test 
-    void should_be_in_good_order() {
+    void should_be_a_good_hours() {
+        workshop.login(BRUM);
+        workshop.assemble(BRUM, 2, "traîneau");
+        workshop.logout(BRUM);
+
+
     }
 }
