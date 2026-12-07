@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static java.time.LocalDateTime.now;
-import static workshop.TimeFormatter.c;
+
 
 public class Workshop {
     private final List<WorkshopEvent> events = new ArrayList<>();
@@ -17,7 +17,7 @@ public class Workshop {
     }
 
     public void logout(String elf) {
-        events.add(new LogoutEvent(now(c), elf));
+        events.add(new LogoutEvent(now(), elf));
     }
 
     public void assemble(String elf, int quantity, String toy) {

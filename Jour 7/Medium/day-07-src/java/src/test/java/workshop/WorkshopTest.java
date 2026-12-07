@@ -46,4 +46,7 @@ class WorkshopTest {
         assertTrue(lines.get(1).contains("Tiko a assemblé 1 train"));
         assertTrue(lines.get(2).contains("Tiko s’est déconnecté"));
     }
+    @Test 
+    void should_be_in_good_order() {
+    }
 }
