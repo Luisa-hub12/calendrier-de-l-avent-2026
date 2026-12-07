@@ -7,7 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 class WorkshopTest {
     private static final String TIKO = "Tiko";
@@ -64,6 +67,24 @@ class WorkshopTest {
             // L'heure ne doit pas être avant "before", ni après "after"
             assertFalse(heure.isBefore(before));
             assertFalse(heure.isAfter(after));
+        }
+    }
+
+    @Test
+    void should_use_injected_clock_for_all_events() {
+        var fixedClock = Clock.fixed(
+                Instant.parse("2026-12-07T10:30:00Z"),
+                ZoneId.of("Europe/Paris")
+        );
+        var fixedWorkshop = new Workshop(fixedClock);
+
+        fixedWorkshop.login(BRUM);
+        fixedWorkshop.assemble(BRUM, 2, "traîneau");
+        fixedWorkshop.logout(BRUM);
+
+        var expectedTime = LocalDateTime.of(2026, 12, 7, 11, 30, 0);
+        for (var event : fixedWorkshop.events()) {
+            assertEquals(expectedTime, event.timestamp());
         }
     }
 }

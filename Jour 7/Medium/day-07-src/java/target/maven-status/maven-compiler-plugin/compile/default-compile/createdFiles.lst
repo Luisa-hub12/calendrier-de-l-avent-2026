@@ -1,0 +1,9 @@
+workshop/event/PackagingEvent.class
+workshop/event/LoginEvent.class
+workshop/Workshop.class
+workshop/event/LogoutEvent.class
+workshop/event/RepairEvent.class
+workshop/TimeFormatter.class
+workshop/System.class
+workshop/event/WorkshopEvent.class
+workshop/event/AssemblyEvent.class
