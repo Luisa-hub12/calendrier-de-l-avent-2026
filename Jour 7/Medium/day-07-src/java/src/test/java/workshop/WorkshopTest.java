@@ -3,9 +3,11 @@ package workshop;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static java.lang.System.lineSeparator;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.approvaltests.Approvals;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -98,11 +100,12 @@ class WorkshopTest {
         workshop.assemble(TIKO, 1, "train");
         workshop.logout(TIKO);
 
-        var events = workshop.events();
-        assertTrue(events.get(0).timestamp().isBefore(events.get(1).timestamp()));
-        assertTrue(events.get(1).timestamp().isBefore(events.get(2).timestamp()));
-        assertTrue(events.get(2).timestamp().isBefore(events.get(3).timestamp()));
-        assertTrue(events.get(3).timestamp().isBefore(events.get(4).timestamp()));
+        Approvals.verify(String.join(lineSeparator(),
+            workshop.events()
+                .stream()
+                .map(event -> event.toString())
+                .toList()
+        ));
 
 
     }
