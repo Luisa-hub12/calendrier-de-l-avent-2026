@@ -87,4 +87,23 @@ class WorkshopTest {
             assertEquals(expectedTime, event.timestamp());
         }
     }
+
+    @Test
+    void timeline_should_be_in_correct_time() throws InterruptedException {
+        workshop.login(LUMA);
+        Thread.sleep(1000);
+        workshop.repair(BRUM, "traîneau");
+        workshop.login(TIKO);
+        Thread.sleep(1000);
+        workshop.assemble(TIKO, 1, "train");
+        workshop.logout(TIKO);
+
+        var events = workshop.events();
+        assertTrue(events.get(0).timestamp().isBefore(events.get(1).timestamp()));
+        assertTrue(events.get(1).timestamp().isBefore(events.get(2).timestamp()));
+        assertTrue(events.get(2).timestamp().isBefore(events.get(3).timestamp()));
+        assertTrue(events.get(3).timestamp().isBefore(events.get(4).timestamp()));
+
+
+    }
 }
