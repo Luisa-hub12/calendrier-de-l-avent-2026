@@ -29,8 +29,8 @@
     </dependencies>
 
     <build>
-        <sourceDirectory>Java/src/Main</sourceDirectory>
-        <testSourceDirectory>Java/src/Test</testSourceDirectory>
+        <sourceDirectory>src/Main</sourceDirectory>
+        <testSourceDirectory>src/Test</testSourceDirectory>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
