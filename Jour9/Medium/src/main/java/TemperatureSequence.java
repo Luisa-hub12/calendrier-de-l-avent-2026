@@ -13,6 +13,9 @@ public record TemperatureSequence(int first, int second, int third) {
             }
             return ZoneState.OUVERTURE;
         }
+        if (first > 0 && third <= first - 6) {
+            return ZoneState.DANGER;
+        }
         return ZoneState.STABLE;
     }
 }
