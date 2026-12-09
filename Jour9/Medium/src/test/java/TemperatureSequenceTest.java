@@ -12,7 +12,13 @@ public class TemperatureSequenceTest {
     @Test
     void shouldClassifyHasStableIfTemperaturesArePositive() {
         assertThat(new TemperatureSequence(6, 6, 6).classify()).isEqualTo(ZoneState.STABLE);
+        assertThat(new TemperatureSequence(4, 2, 0).classify()).isEqualTo(ZoneState.STABLE);
     }
+    @Test
+    void shouldClassifyHasStableIfTemperatureMoove() {
+        assertThat(new TemperatureSequence(8, 2, 10).classify()).isEqualTo(ZoneState.STABLE);
+    }
+
 
     @Test
     void shouldClassifyHasReveilWhenTemperaturesAreModerate() {
