@@ -25,4 +25,10 @@ public class TemperatureSequenceTest {
         assertThat(new TemperatureSequence(-4, 0, 8).classify()).isEqualTo(ZoneState.OUVERTURE);
         assertThat(new TemperatureSequence(-2, 4, 10).classify()).isEqualTo(ZoneState.OUVERTURE);
     }
+    @Test
+    void shouldClassifyHasDangerWhenTemperaturesDropRapidly() {
+        assertThat(new TemperatureSequence(6, 8, -6).classify()).isEqualTo(ZoneState.DANGER);
+        assertThat(new TemperatureSequence(9, 5, -1).classify()).isEqualTo(ZoneState.DANGER);
+    }
+
 }
