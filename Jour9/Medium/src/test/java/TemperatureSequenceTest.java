@@ -4,8 +4,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 public class TemperatureSequenceTest {
     @Test
-    void shouldClassiifyHasDormantWhenTemperaturesAreNegativeAndEqual() {
+    void shouldClassifyHasDormantWhenTemperaturesAreNegativeAndEqual() {
         assertThat(new TemperatureSequence(-12, -12, -12).classify()).isEqualTo(ZoneState.DORMANT);
         assertThat(new TemperatureSequence(0, 0, 0).classify()).isEqualTo(ZoneState.DORMANT);
+    }
+
+    @Test
+    void shouldClassifyHasStableIfTemperaturesArePositive() {
+        assertThat(new TemperatureSequence(6, 6, 6).classify()).isEqualTo(ZoneState.STABLE);
+    }
+
+    @Test
+    void shouldClassifyHasReveilWhenTemperaturesAreModerate() {
+        assertThat(new TemperatureSequence(-12, -8, -4).classify()).isEqualTo(ZoneState.REVEIL);
+        assertThat(new TemperatureSequence(-4, 0, 6).classify()).isEqualTo(ZoneState.REVEIL);
+    }
+
+    @Test
+    void shouldClassifyHasOuvertureWhenTemperaturesAreRapide() {
+        assertThat(new TemperatureSequence(-4, 0, 8).classify()).isEqualTo(ZoneState.OUVERTURE);
+        assertThat(new TemperatureSequence(-2, 4, 10).classify()).isEqualTo(ZoneState.OUVERTURE);
     }
 }

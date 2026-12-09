@@ -3,6 +3,16 @@ public record TemperatureSequence(int first, int second, int third) {
         if (first == second && second == third && first <= 0) {
             return ZoneState.DORMANT;
         }
+        if (first == second && second == third) {
+            return ZoneState.STABLE;
+        }
+        if (first <= second && second <= third) {
+            int delta = third - first;
+            if (delta <= 10) {
+                return ZoneState.REVEIL;
+            }
+            return ZoneState.OUVERTURE;
+        }
         return ZoneState.STABLE;
     }
 }
