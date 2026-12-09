@@ -1,57 +1,41 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Stream;
 
 public class PortalDetector {
 
-    private static final List<ZoneState> DISPLAY_ORDER = List.of(
-            ZoneState.DANGER,
-            ZoneState.DORMANT,
-            ZoneState.OUVERTURE,
-            ZoneState.REVEIL,
-            ZoneState.STABLE
-    );
+    public static String analyze(List<String> lines) {
+        int danger = 0;
+        int dormant = 0;
+        int ouverture = 0;
+        int reveil = 0;
+        int stable = 0;
 
-    public static Map<ZoneState, Long> countStates(Path filePath) throws IOException {
-        try (Stream<String> lines = Files.lines(filePath)) {
-            return countStates(lines);
-        }
-    }
-
-    public static Map<ZoneState, Long> countStates(Stream<String> lines) {
-        Map<ZoneState, Long> counts = new EnumMap<>(ZoneState.class);
-        for (ZoneState state : ZoneState.values()) {
-            counts.put(state, 0L);
-        }
-
-        lines.map(String::trim)
-                .filter(line -> !line.isEmpty())
-                .map(TemperatureSequence::parse)
-                .map(TemperatureSequence::classify)
-                .forEach(state -> counts.merge(state, 1L, Long::sum));
-
-        return counts;
-    }
-
-    public static String formatSummary(Map<ZoneState, Long> counts) {
-        StringBuilder sb = new StringBuilder();
-        for (ZoneState state : DISPLAY_ORDER) {
-            if (!sb.isEmpty()) {
-                sb.append(System.lineSeparator());
+        for (String line : lines) {
+            if (line.isBlank()) {
+                continue;
             }
-            String label = state == ZoneState.REVEIL ? "RÉVEIL" : state.name();
-            sb.append(label).append(": ").append(counts.getOrDefault(state, 0L));
+            TemperatureSequence sequence = TemperatureSequence.parse(line);
+            switch (sequence.classify()) {
+                case DANGER -> danger++;
+                case DORMANT -> dormant++;
+                case OUVERTURE -> ouverture++;
+                case REVEIL -> reveil++;
+                case STABLE -> stable++;
+            }
         }
-        return sb.toString();
+
+        return "DANGER: " + danger + "\n"
+                + "DORMANT: " + dormant + "\n"
+                + "OUVERTURE: " + ouverture + "\n"
+                + "RÉVEIL: " + reveil + "\n"
+                + "STABLE: " + stable;
     }
 
     public static void main(String[] args) throws IOException {
-        Path inputPath = args.length > 0 ? Path.of(args[0]) : Path.of("measures");
-        Map<ZoneState, Long> counts = countStates(inputPath);
-        System.out.println(formatSummary(counts));
+        Path path = args.length > 0 ? Path.of(args[0]) : Path.of("measures");
+        List<String> lines = Files.readAllLines(path);
+        System.out.println(analyze(lines));
     }
 }

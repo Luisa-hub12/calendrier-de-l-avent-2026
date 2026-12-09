@@ -1,14 +1,10 @@
 public record TemperatureSequence(int first, int second, int third) {
     public static TemperatureSequence parse(String line) {
-        String[] parts = line.trim().split("\\s+");
-        if (parts.length != 3) {
-            throw new IllegalArgumentException("Séquence invalide (3 mesures attendues) : " + line);
-        }
-        return new TemperatureSequence(
-                Integer.parseInt(parts[0]),
-                Integer.parseInt(parts[1]),
-                Integer.parseInt(parts[2])
-        );
+        String[] parts = line.trim().split(" ");
+        int first = Integer.parseInt(parts[0]);
+        int second = Integer.parseInt(parts[1]);
+        int third = Integer.parseInt(parts[2]);
+        return new TemperatureSequence(first, second, third);
     }
 
     public ZoneState classify() {
