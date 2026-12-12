@@ -24,13 +24,23 @@ public final class Rover {
     }
 
     public void turnLeft() {
-        String[] order = { "N", "W", "S", "E" };
-        direction = order[(indexOf(order, direction) + 1) % 4];
+       direction = switch (direction) {
+           case "N" -> "W";
+           case "W" -> "S";
+           case "S" -> "E";
+           case "E" -> "N";
+           default -> direction;
+       };
     }
 
     public void turnRight() {
-        String[] order = { "N", "E", "S", "W" };
-        direction = order[(indexOf(order, direction) + 1) % 4];
+        direction = switch (direction) {
+            case "N" -> "E";
+            case "E" -> "S";
+            case "S" -> "W";
+            case "W" -> "N";
+            default -> direction;
+        };
     }
 
     public void moveForward() {
