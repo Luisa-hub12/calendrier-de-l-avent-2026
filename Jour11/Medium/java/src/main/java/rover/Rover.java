@@ -20,32 +20,28 @@ public final class Rover {
         return new Result(getPosition(), direction, lastResult);
     }
 
-    public String turnLeft() {
+    public void turnLeft() {
         String[] order = { "N", "W", "S", "E" };
         direction = order[(indexOf(order, direction) + 1) % 4];
-        return scan();
     }
 
-    public String turnRight() {
+    public void turnRight() {
         String[] order = { "N", "E", "S", "W" };
         direction = order[(indexOf(order, direction) + 1) % 4];
-        return scan();
     }
 
-    public String moveForward() {
+    public void moveForward() {
         if (direction.equals("N")) y++;
         if (direction.equals("S")) y--;
         if (direction.equals("E")) x++;
         if (direction.equals("W")) x--;
-        return scan();
     }
 
-    public String moveBackward() {
+    public void moveBackward() {
         if (direction.equals("N")) y--;
         if (direction.equals("S")) y++;
         if (direction.equals("E")) x--;
         if (direction.equals("W")) x++;
-        return scan();
     }
 
     public String scan() {
@@ -56,10 +52,9 @@ public final class Rover {
         }
     }
 
-    public String teleport() {
+    public void teleport() {
         x = 0;
         y = 0;
-        return scan();
     }
 
     public Position getPosition() {
