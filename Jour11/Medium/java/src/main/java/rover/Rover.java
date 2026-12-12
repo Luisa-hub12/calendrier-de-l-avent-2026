@@ -3,18 +3,20 @@ package rover;
 public final class Rover {
     private int x = 0;
     private int y = 0;
-    public String direction = "N";
+    private String direction = "N";
 
     public Result execute(String commands) {
         String lastResult = null;
 
         for (char command : commands.toCharArray()) {
-            if (command == 'L') turnLeft();
-            if (command == 'R') turnRight();
-            if (command == 'M') moveForward();
-            if (command == 'B') moveBackward();
-            if (command == 'S') scan();
-            if (command == 'T') teleport();
+        switch (command) {
+            case 'L' -> turnLeft();
+            case 'R' -> turnRight();
+            case 'M' -> moveForward();
+            case 'B' -> moveBackward();
+            case 'T' -> teleport();
+            case 'S' -> {}
+            }
             lastResult = scan();
         }
 
