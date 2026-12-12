@@ -9,12 +9,13 @@ public final class Rover {
         String lastResult = null;
 
         for (char command : commands.toCharArray()) {
-            if (command == 'L') lastResult = turnLeft();
-            if (command == 'R') lastResult = turnRight();
-            if (command == 'M') lastResult = moveForward();
-            if (command == 'B') lastResult = moveBackward();
-            if (command == 'S') lastResult = scan();
-            if (command == 'T') lastResult = teleport();
+            if (command == 'L') turnLeft();
+            if (command == 'R') turnRight();
+            if (command == 'M') moveForward();
+            if (command == 'B') moveBackward();
+            if (command == 'S') scan();
+            if (command == 'T') teleport();
+            lastResult = scan();
         }
 
         return new Result(getPosition(), direction, lastResult);
