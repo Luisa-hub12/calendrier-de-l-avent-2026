@@ -63,9 +63,6 @@ public final class Rover {
     }
 
     public Position getPosition() {
-        if (!(x == 0 && y == 0) && (x + y) % 4 == 0) {
-            x++;
-        }
         return new Position(x, y);
     }
 
