@@ -1,8 +1,8 @@
 package rover;
 
 public final class Rover {
-    public int x = 0;
-    public int y = 0;
+    private int x = 0;
+    private int y = 0;
     public String direction = "N";
 
     public Result execute(String commands) {
