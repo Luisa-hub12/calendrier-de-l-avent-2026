@@ -73,13 +73,4 @@ public final class Rover {
     public Position getPosition() {
         return new Position(x, y);
     }
-
-    private int indexOf(String[] array, String value) {
-        for (int i = 0; i < array.length; i++) {
-            if (array[i].equals(value)) {
-                return i;
-            }
-        }
-        return -1;
-    }
 }
