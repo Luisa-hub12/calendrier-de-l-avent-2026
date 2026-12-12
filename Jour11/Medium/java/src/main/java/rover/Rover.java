@@ -9,19 +9,20 @@ public final class Rover {
         String lastResult = null;
 
         for (char command : commands.toCharArray()) {
-        switch (command) {
-            case 'L' -> turnLeft();
-            case 'R' -> turnRight();
-            case 'M' -> moveForward();
-            case 'B' -> moveBackward();
-            case 'T' -> teleport();
-            case 'S' -> {}
+            switch (command) {
+                case 'L' -> turnLeft();
+                case 'R' -> turnRight();
+                case 'M' -> moveForward();
+                case 'B' -> moveBackward();
+                case 'T' -> teleport();
+                case 'S' -> {}
             }
             lastResult = scan();
         }
 
         return new Result(getPosition(), direction, lastResult);
     }
+
 
     public void turnLeft() {
        direction = switch (direction) {
@@ -43,18 +44,18 @@ public final class Rover {
         };
     }
 
+    private void move(int step) {
+        if (direction.equals("N")) y+= step;
+        if (direction.equals("S")) y-= step;
+        if (direction.equals("E")) x+= step;
+        if (direction.equals("W")) x-= step;
+    }
     public void moveForward() {
-        if (direction.equals("N")) y++;
-        if (direction.equals("S")) y--;
-        if (direction.equals("E")) x++;
-        if (direction.equals("W")) x--;
+        move(1);
     }
 
     public void moveBackward() {
-        if (direction.equals("N")) y--;
-        if (direction.equals("S")) y++;
-        if (direction.equals("E")) x--;
-        if (direction.equals("W")) x++;
+        move(-1);
     }
 
     public String scan() {
