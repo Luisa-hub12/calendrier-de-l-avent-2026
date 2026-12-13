@@ -54,6 +54,17 @@ class GiftSelectorTest {
         ));
     }
 
+    @Test
+    void select_first_feasible_gift_for_nice_teenager_with_high_kindness() {
+        assertEquals("Toy", evaluateRequestFor(child ->
+                child.aged(14)
+                        .nice()
+                        .withKindness(0.6)
+                        .requestingFeasibleGift("Toy")
+                        .requestingFeasibleGift("Book")
+        ));
+    }
+
     private String evaluateRequestFor(Function<ChildBuilder, ChildBuilder> childConfiguration) {
         return GiftSelector.selectGiftFor(
                 childConfiguration.apply(ChildBuilder.aChild()).build()
