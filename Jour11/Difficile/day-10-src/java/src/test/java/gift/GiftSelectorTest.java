@@ -65,6 +65,50 @@ class GiftSelectorTest {
         ));
     }
 
+    @Test
+    void returns_nothing_for_nice_teenager_with_low_kindness() {
+        assertNull(evaluateRequestFor(child ->
+                child.aged(14)
+                        .nice()
+                        .withKindness(0.5)
+                        .requestingFeasibleGift("Toy")
+                        .requestingFeasibleGift("Book")
+        ));
+    }
+
+    @Test
+    void select_last_feasible_gift_for_normal_teenager_with_high_kindness() {
+        assertEquals("Book", evaluateRequestFor(child ->
+                child.aged(14)
+                        .normal()
+                        .withKindness(0.6)
+                        .requestingFeasibleGift("Toy")
+                        .requestingFeasibleGift("PS5")
+                        .requestingFeasibleGift("Book")
+        ));
+    }
+
+    @Test
+    void returns_nothing_for_normal_teenager_with_low_kindness() {
+        assertNull(evaluateRequestFor(child ->
+                child.aged(14)
+                        .normal()
+                        .withKindness(0.4)
+                        .requestingFeasibleGift("Toy")
+                        .requestingFeasibleGift("Book")
+        ));
+    }
+
+    @Test
+    void returns_nothing_for_naughty_teenager_even_with_high_kindness() {
+        assertNull(evaluateRequestFor(child ->
+                child.aged(14)
+                        .naughty()
+                        .withKindness(0.9)
+                        .requestingFeasibleGift("Toy")
+        ));
+    }
+
     private String evaluateRequestFor(Function<ChildBuilder, ChildBuilder> childConfiguration) {
         return GiftSelector.selectGiftFor(
                 childConfiguration.apply(ChildBuilder.aChild()).build()
