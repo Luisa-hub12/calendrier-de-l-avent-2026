@@ -7,6 +7,7 @@ public record Child(
         String lastName,
         int age,
         Behavior behavior,
+        double kindness,
         List<GiftRequest> giftRequests
 ) {
     public Child {
