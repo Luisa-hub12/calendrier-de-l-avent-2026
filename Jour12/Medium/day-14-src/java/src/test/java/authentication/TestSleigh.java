@@ -2,6 +2,10 @@ package authentication;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.util.stream.Stream;
+
 import static org.assertj.core.api.Java6Assertions.assertThat;
 
 public class TestSleigh {
@@ -60,5 +64,12 @@ public class TestSleigh {
         assertThat(Sleigh.isValid(null)).isFalse();
         assertThat(Sleigh.isValid("")).isFalse();
         assertThat(Sleigh.isValid("   ")).isFalse();
+    }
+    @Test
+    void should_read_codes_from_file() throws URISyntaxException, IOException {
+        try (Stream<String> lines = FileUtils.getInputAsStream("codes")) {
+            long validCount = lines.filter(Sleigh::isValid).count();
+            assertThat(validCount).isEqualTo(499_718L);
+        }
     }
 }
