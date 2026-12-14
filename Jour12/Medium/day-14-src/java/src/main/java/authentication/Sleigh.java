@@ -91,7 +91,7 @@ public final class Sleigh {
 
 
     public static boolean isValid(String s) {
-        if (s == null || !CODE_PATTERN.matcher(s).matches()) {
+        if (s == null || s.length() != 19 || !s.startsWith("ELF-") || !CODE_PATTERN.matcher(s).matches()) {
             return false;
         }
         int digitSum = computeDigitSum(s);
