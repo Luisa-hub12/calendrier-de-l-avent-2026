@@ -1,11 +1,15 @@
 package authentication;
 
+import java.util.regex.Pattern;
+
 public final class Sleigh {
     // Nombre de validation pour être sûr que cela soit valide ou non
     private static final int NUMBER_OF_VALIDATION = 50;
 
     private Sleigh() {
     }
+    private static final Pattern CODE_PATTERN =
+            Pattern.compile("^ELF-[A-Z]{2}[0-9]{2}-[A-Z]{2}[0-9]{2}-[A-Z]{2}[0-9]{2}[XZ]$");
 
     public static boolean isValidCode(String input) {
         for (int validation = 0; validation < NUMBER_OF_VALIDATION; validation++) {
@@ -85,8 +89,22 @@ public final class Sleigh {
         return true;
     }
 
+
     public static boolean isValid(String s) {
-        return false;
+        if (s == null || !CODE_PATTERN.matcher(s).matches()) {
+            return false;
+        }
+        int digitSum = computeDigitSum(s);
+        char expectedControl = (digitSum % 2 == 0) ? 'X' : 'Z';
+        return s.charAt(18) == expectedControl;
+    }
+
+    private static int computeDigitSum(String s) {
+        int sum = 0;
+        for (int offset : new int[]{6, 11, 16}) {
+            sum += (s.charAt(offset) - '0') + (s.charAt(offset + 1) - '0');
+        }
+        return sum;
     }
 
 }
