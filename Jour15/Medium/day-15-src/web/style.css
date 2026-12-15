@@ -150,3 +150,44 @@ footer {
 .ad-banner p {
     margin: 0.2rem 0 0;
 }
+
+.plan-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.btn-premium {
+    background: linear-gradient(135deg, var(--christmas-gold), #b8860b);
+    color: var(--text-dark);
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.btn-free {
+    background: transparent;
+    color: #888;
+    box-shadow: none;
+    font-size: 0.8rem;
+    margin-top: 0;
+    text-decoration: underline;
+}
+
+.btn-free:hover {
+    background: transparent;
+    color: #bbb;
+    box-shadow: none;
+}
+
+.premium-badge {
+    color: var(--christmas-gold);
+}
+
+body.upside-down {
+    background: linear-gradient(180deg, #2a0000, #050000);
+}
+
+body.upside-down .card {
+    border-color: rgba(255, 0, 0, 0.7);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.35);
+}
