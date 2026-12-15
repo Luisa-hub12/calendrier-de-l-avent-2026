@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Oups ! Perdu dans le Spider-Verse</title>
+  <style>
+    :root {
+      --spidey-red: #e62429;
+      --spidey-dark-red: #a31217;
+      --spidey-blue: #133688;
+      --spidey-navy: #091538;
+      --spidey-cyan: #00e5ff;
+      --spidey-yellow: #ffd600;
+      --ink: #0b0d17;
+      --paper: #fffdf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--spidey-navy);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(230, 36, 41, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.18) 0%, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Toile d'araignée décorative en arrière-plan */
+    .bg-web {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      z-index: 0;
+    }
+
+    .comic-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      background: linear-gradient(145deg, #12296b 0%, #0a173d 100%);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 10px 10px 0 var(--ink), 0 0 40px rgba(230, 36, 41, 0.28);
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
+
+    .badge-404 {
+      display: inline-block;
+      background: var(--spidey-yellow);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-2deg);
+      margin-bottom: 0.9rem;
+    }
+
+    .title-404 {
+      font-size: clamp(4rem, 12vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--spidey-red);
+      text-shadow:
+        -3px -3px 0 var(--ink),
+         3px -3px 0 var(--ink),
+        -3px  3px 0 var(--ink),
+         3px  3px 0 var(--ink),
+         6px  6px 0 var(--spidey-cyan);
+      margin-bottom: 0.6rem;
+      user-select: none;
+    }
+
+    .subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .caption {
+      font-size: 0.98rem;
+      color: #bfd3ff;
+      max-width: 52ch;
+      margin: 0 auto 1.5rem;
+      line-height: 1.5;
+    }
+
+    .toy-wrapper {
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .footer-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: #8ea9e6;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <svg class="bg-web" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#ffffff" stroke-width="2" fill="none">
+      <line x1="0" y1="0" x2="800" y2="800" />
+      <line x1="800" y1="0" x2="0" y2="800" />
+      <line x1="400" y1="0" x2="400" y2="800" />
+      <line x1="0" y1="400" x2="800" y2="400" />
+      <line x1="150" y1="0" x2="650" y2="800" />
+      <line x1="650" y1="0" x2="150" y2="800" />
+      <circle cx="400" cy="400" r="90" />
+      <circle cx="400" cy="400" r="180" />
+      <circle cx="400" cy="400" r="280" />
+      <circle cx="400" cy="400" r="380" />
+    </g>
+  </svg>
+
+  <main class="comic-card">
+    <div class="badge-404">Alerte Toile-Verse • Erreur 404</div>
+    <h1 class="title-404">404</h1>
+    <p class="subtitle">Cette page s'est balancée dans une autre dimension.</p>
+    <p class="caption">
+      Rien à trouver ici, aucune carte, aucun indice, aucun passage secret.
+      En attendant, amuse-toi avec le lance-toiles ci-dessous !
+    </p>
+
+    <div class="toy-wrapper">
+      <spidey-web-toy></spidey-web-toy>
+    </div>
+
+    <p class="footer-note">Zone 100% inutile • Aucun méchant détecté • Que des toiles</p>
+  </main>
+
+  <script>
+    (() => {
+      class SpideyWebToy extends HTMLElement {
+        #shadow;
+        #canvas;
+        #ctx;
+        #counterEl;
+        #caughtEl;
+        #senseBubble;
+        #senseBtn;
+        #musicBtn;
+        #finaleEl;
+        #webs = [];
+        #targets = [];
+        #popups = [];
+        #webCount = 0;
+        #caughtCount = 0;
+        #spawnedCount = 0;
+        #totalSpiders = 10;
+        #spiderSense = false;
+        #finaleShown = false;
+        #rafId = null;
+
+        // Audio Web API (musique Spider-Man + cris)
+        #audioCtx = null;
+        #musicEnabled = true;
+        #musicTimer = null;
+        #musicStep = 0;
+
+        static #phrases = [
+          "THWIP!",
+          "FWIP!",
+          "ZAP!",
+          "SWING!",
+          "404!",
+          "SPLAT!",
+          "BOING!"
+        ];
+
+        static #senseMessages = [
+          "Mon Spider-Sens me dit… qu'il n'y a vraiment rien ici.",
+          "Picotement détecté ! Ah non, c'était juste un pixel.",
+          "Danger imminent : risque élevé de perdre son temps.",
+          "Tout est calme dans le quartier. Trop calme.",
+          "Indice trouvé : 4 + 0 + 4 = toujours rien !"
+        ];
+
+        constructor() {
+          super();
+          // Shadow DOM fermé : totalement isolé de l'extérieur
+          this.#shadow = this.attachShadow({ mode: "closed" });
+        }
+
+        connectedCallback() {
+          this.#render();
+          this.#setupArena();
+          this.#bindEvents();
+          this.#loop();
+        }
+
+        disconnectedCallback() {
+          if (this.#rafId !== null) {
+            cancelAnimationFrame(this.#rafId);
+            this.#rafId = null;
+          }
+          this.#stopMusic();
+        }
+
+        #render() {
+          this.#shadow.innerHTML = `
+            <style>
+              :host {
+                display: block;
+                font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+              }
+
+              .toy-box {
+                background: #fffdf7;
+                color: #0b0d17;
+                border: 4px solid #0b0d17;
+                border-radius: 16px;
+                box-shadow: 6px 6px 0 #0b0d17;
+                overflow: hidden;
+              }
+
+              .hud {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.6rem;
+                padding: 0.75rem 1rem;
+                background: #e62429;
+                color: #ffffff;
+                border-bottom: 4px solid #0b0d17;
+              }
+
+              .hud-title {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 900;
+                font-size: 0.95rem;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+              }
+
+              .spidey-icon {
+                width: 28px;
+                height: 28px;
+                flex-shrink: 0;
+              }
+
+              .stats {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                font-weight: 800;
+                font-size: 0.88rem;
+              }
+
+              .pill {
+                background: #ffd600;
+                color: #0b0d17;
+                border: 2px solid #0b0d17;
+                border-radius: 999px;
+                padding: 0.2rem 0.65rem;
+              }
+
+              .arena-wrap {
+                position: relative;
+                width: 100%;
+                height: 280px;
+                background:
+                  radial-gradient(circle at 50% 45%, #e8f1ff 0%, #c8dcff 100%);
+                cursor: crosshair;
+                user-select: none;
+                touch-action: manipulation;
+              }
+
+              canvas {
+                display: block;
+                width: 100%;
+                height: 100%;
+              }
+
+              .sense-bubble {
+                position: absolute;
+                left: 50%;
+                bottom: 12px;
+                transform: translateX(-50%);
+                background: #ffffff;
+                color: #0b0d17;
+                border: 3px solid #0b0d17;
+                border-radius: 12px;
+                padding: 0.45rem 0.85rem;
+                font-size: 0.85rem;
+                font-weight: 800;
+                box-shadow: 3px 3px 0 #0b0d17;
+                max-width: 90%;
+                pointer-events: none;
+                transition: transform 0.15s ease;
+              }
+
+              .sense-bubble.tingle {
+                background: #ffd600;
+                animation: shake 0.35s ease infinite;
+              }
+
+              @keyframes shake {
+                0%, 100% { transform: translateX(-50%) rotate(0deg); }
+                25% { transform: translateX(-51%) rotate(-1.5deg); }
+                75% { transform: translateX(-49%) rotate(1.5deg); }
+              }
+
+              .controls {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                padding: 0.7rem 1rem;
+                background: #133688;
+                border-top: 4px solid #0b0d17;
+              }
+
+              button {
+                appearance: none;
+                font-family: inherit;
+                font-weight: 900;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                padding: 0.45rem 0.9rem;
+                border: 3px solid #0b0d17;
+                border-radius: 10px;
+                cursor: pointer;
+                box-shadow: 3px 3px 0 #0b0d17;
+                transition: transform 0.08s ease, box-shadow 0.08s ease;
+              }
+
+              button:active {
+                transform: translate(2px, 2px);
+                box-shadow: 1px 1px 0 #0b0d17;
+              }
+
+              .btn-sense {
+                background: #ffd600;
+                color: #0b0d17;
+              }
+
+              .btn-sense.active {
+                background: #00e5ff;
+              }
+
+              .btn-clear {
+                background: #ffffff;
+                color: #0b0d17;
+              }
+
+              .btn-music {
+                background: #00e5ff;
+                color: #0b0d17;
+              }
+
+              .btn-music.muted {
+                background: #cbd5e1;
+              }
+
+              .hint {
+                color: #dce8ff;
+                font-size: 0.82rem;
+                font-weight: 700;
+              }
+
+              .spidey-finale {
+                position: absolute;
+                inset: 0;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-end;
+                padding: 0.65rem 1rem 0.5rem;
+                pointer-events: none;
+                z-index: 10;
+              }
+
+              .spidey-finale.visible {
+                display: flex;
+              }
+
+              .spidey-speech {
+                position: relative;
+                pointer-events: auto;
+                background: #fffdf7;
+                color: #0b0d17;
+                border: 3px solid #0b0d17;
+                border-radius: 14px;
+                padding: 0.65rem 0.9rem;
+                font-size: 0.88rem;
+                font-weight: 800;
+                line-height: 1.35;
+                text-align: center;
+                box-shadow: 4px 4px 0 #0b0d17;
+                max-width: 460px;
+                margin-bottom: 10px;
+                opacity: 0;
+                transform: scale(0.85) translateY(8px);
+                animation: bubblePop 0.28s cubic-bezier(0.22, 1.3, 0.36, 1) 0.26s forwards;
+              }
+
+              .spidey-speech::before {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -13px;
+                transform: translateX(-50%);
+                border-left: 9px solid transparent;
+                border-right: 9px solid transparent;
+                border-top: 13px solid #0b0d17;
+              }
+
+              .spidey-speech::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -8px;
+                transform: translateX(-50%);
+                border-left: 7px solid transparent;
+                border-right: 7px solid transparent;
+                border-top: 9px solid #fffdf7;
+              }
+
+              @keyframes bubblePop {
+                to { opacity: 1; transform: scale(1) translateY(0); }
+              }
+
+              .spidey-landing-zone {
+                position: relative;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+              }
+
+              .spidey-hero-svg {
+                width: 96px;
+                height: 92px;
+                flex-shrink: 0;
+                filter: drop-shadow(3px 3px 0 #0b0d17);
+                transform-origin: center bottom;
+                animation: spideyLand 0.32s cubic-bezier(0.25, 0.9, 0.3, 1.15) forwards;
+              }
+
+              @keyframes spideyLand {
+                0% { transform: translateY(-220px) scaleY(1.15); opacity: 0; }
+                65% { transform: translateY(4px) scaleX(1.14) scaleY(0.84); opacity: 1; }
+                85% { transform: translateY(-4px) scaleX(0.96) scaleY(1.04); }
+                100% { transform: translateY(0) scale(1); opacity: 1; }
+              }
+
+              .spidey-impact {
+                position: absolute;
+                bottom: -2px;
+                left: 50%;
+                transform: translateX(-50%) scale(0.4);
+                font-weight: 900;
+                font-size: 0.9rem;
+                color: #ffd600;
+                -webkit-text-stroke: 3px #0b0d17;
+                paint-order: stroke fill;
+                letter-spacing: 0.06em;
+                opacity: 0;
+                animation: impactBurst 0.55s ease-out 0.18s forwards;
+              }
+
+              @keyframes impactBurst {
+                0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+                30% { opacity: 1; transform: translate(-50%, -8px) scale(1.15); }
+                100% { opacity: 0; transform: translate(-50%, -22px) scale(1.25); }
+              }
+
+              .finale-actions {
+                margin-top: 0.5rem;
+                display: flex;
+                justify-content: center;
+              }
+
+              .btn-coda {
+                display: inline-block;
+                text-decoration: none;
+                background: #ffd600;
+                color: #0b0d17;
+                font-weight: 900;
+                font-size: 0.84rem;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                padding: 0.42rem 0.95rem;
+                border: 3px solid #0b0d17;
+                border-radius: 10px;
+                box-shadow: 3px 3px 0 #0b0d17;
+                transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+              }
+
+              .btn-coda:hover {
+                background: #00e5ff;
+              }
+
+              .btn-coda:active {
+                transform: translate(2px, 2px);
+                box-shadow: 1px 1px 0 #0b0d17;
+              }
+            </style>
+
+            <div class="toy-box">
+              <div class="hud">
+                <div class="hud-title">
+                  <svg class="spidey-icon" viewBox="0 0 64 64" aria-hidden="true">
+                    <ellipse cx="32" cy="32" rx="22" ry="26" fill="#e62429" stroke="#0b0d17" stroke-width="4"/>
+                    <path d="M16 25 Q24 22 28 31 Q20 34 16 25 Z" fill="#ffffff" stroke="#0b0d17" stroke-width="3"/>
+                    <path d="M48 25 Q40 22 36 31 Q44 34 48 25 Z" fill="#ffffff" stroke="#0b0d17" stroke-width="3"/>
+                  </svg>
+                  <span>Lance-Toiles 404</span>
+                </div>
+                <div class="stats">
+                  <span class="pill">Araignées : <span id="caught-count">0</span> / <span id="total-count">10</span></span>
+                  <span class="pill">Toiles : <span id="count">0</span></span>
+                </div>
+              </div>
+
+              <div class="arena-wrap">
+                <canvas id="arena"></canvas>
+                <div id="bubble" class="sense-bubble">
+                  Clique sur les araignées pour les attraper !
+                </div>
+
+                <div id="spidey-finale" class="spidey-finale" role="dialog" aria-live="polite">
+                  <div class="spidey-speech">
+                    <div>
+                      Merci de les avoir tous attrapé mais je pense que tu t'es trompé de chemin, dirige toi vers le droit chemin.
+                    </div>
+                    <div class="finale-actions">
+                      <a href="https://www.coda.school/" class="btn-coda">Aller sur le droit chemin →</a>
+                    </div>
+                  </div>
+                  <div class="spidey-landing-zone">
+                    <span class="spidey-impact">CLAC !</span>
+                    <!-- Spider-Man du mème en pose d'atterrissage -->
+                    <svg class="spidey-hero-svg" viewBox="0 0 120 110" aria-hidden="true">
+                      <!-- Ombre au sol -->
+                      <ellipse cx="60" cy="102" rx="38" ry="6" fill="rgba(11,13,23,0.28)"/>
+                      <!-- Jambe gauche pliée -->
+                      <path d="M45 78 L22 92 L34 100 L54 88 Z" fill="#133688" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M22 92 L16 99 L29 102 L34 100 Z" fill="#e62429" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <!-- Jambe droite accroupie -->
+                      <path d="M68 74 L92 86 L84 100 L64 88 Z" fill="#133688" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M84 100 L98 100 L95 90 L88 92 Z" fill="#e62429" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <!-- Torse -->
+                      <path d="M42 54 L76 54 L72 82 L46 82 Z" fill="#e62429" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M44 62 L52 80 L46 82 Z" fill="#133688" stroke="#0b0d17" stroke-width="2.5"/>
+                      <path d="M74 62 L66 80 L72 82 Z" fill="#133688" stroke="#0b0d17" stroke-width="2.5"/>
+                      <!-- Bras gauche posé au sol (atterrissage super-héros) -->
+                      <path d="M44 58 L26 84 L35 89 L50 67 Z" fill="#133688" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <circle cx="29" cy="89" r="6" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <!-- Bras droit tendu façon mème qui pointe -->
+                      <path d="M74 58 L104 48 L106 58 L76 68 Z" fill="#e62429" stroke="#0b0d17" stroke-width="3.5" stroke-linejoin="round"/>
+                      <circle cx="107" cy="52" r="5.5" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <!-- Tête -->
+                      <ellipse cx="59" cy="34" rx="20" ry="23" fill="#e62429" stroke="#0b0d17" stroke-width="3.5"/>
+                      <path d="M59 11 L59 57 M39 34 L79 34 M45 18 L73 50 M73 18 L45 50" stroke="#0b0d17" stroke-width="1.2" opacity="0.4"/>
+                      <!-- Yeux expressifs -->
+                      <path d="M44 29 Q52 26 55 35 Q47 39 44 29 Z" fill="#ffffff" stroke="#0b0d17" stroke-width="3"/>
+                      <path d="M74 29 Q66 26 63 35 Q71 39 74 29 Z" fill="#ffffff" stroke="#0b0d17" stroke-width="3"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="controls">
+                <button type="button" id="sense-btn" class="btn-sense">Activer Spider-Sens</button>
+                <button type="button" id="music-btn" class="btn-music">Musique : ON</button>
+                <span class="hint">Attrape toutes les araignées !</span>
+                <button type="button" id="clear-btn" class="btn-clear">Réinitialiser</button>
+              </div>
+            </div>
+          `;
+
+          this.#canvas = this.#shadow.getElementById("arena");
+          this.#ctx = this.#canvas.getContext("2d");
+          this.#counterEl = this.#shadow.getElementById("count");
+          this.#caughtEl = this.#shadow.getElementById("caught-count");
+          this.#shadow.getElementById("total-count").textContent = String(this.#totalSpiders);
+          this.#senseBubble = this.#shadow.getElementById("bubble");
+          this.#senseBtn = this.#shadow.getElementById("sense-btn");
+          this.#musicBtn = this.#shadow.getElementById("music-btn");
+          this.#finaleEl = this.#shadow.getElementById("spidey-finale");
+        }
+
+        #setupArena() {
+          this.#resizeCanvas();
+          this.#resetGame();
+        }
+
+        #resizeCanvas() {
+          const rect = this.#canvas.parentElement.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          const w = Math.max(300, Math.floor(rect.width));
+          const h = 280;
+          this.#canvas.width = w * dpr;
+          this.#canvas.height = h * dpr;
+          this.#ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        #createSpider(fromTop = false) {
+          const w = this.#canvas.clientWidth || 600;
+          const h = this.#canvas.clientHeight || 280;
+          const r = 18;
+          return {
+            x: r + 16 + Math.random() * Math.max(40, w - (r + 16) * 2),
+            y: fromTop ? -r : 40 + Math.random() * Math.max(40, h - 100),
+            vx: (Math.random() < 0.5 ? -1 : 1) * (1.0 + Math.random() * 1.1),
+            vy: fromTop ? 1.4 + Math.random() * 0.6 : (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.9),
+            r,
+            pulling: false,
+            entering: fromTop
+          };
+        }
+
+        #resetGame() {
+          this.#webs = [];
+          this.#popups = [];
+          this.#webCount = 0;
+          this.#caughtCount = 0;
+          this.#finaleShown = false;
+          this.#finaleEl.classList.remove("visible");
+          this.#senseBubble.style.display = "";
+          this.#counterEl.textContent = "0";
+          this.#caughtEl.textContent = "0";
+
+          const initialCount = Math.min(5, this.#totalSpiders);
+          this.#spawnedCount = initialCount;
+          this.#targets = Array.from({ length: initialCount }, () => this.#createSpider(false));
+          this.#senseBubble.textContent = "Clique sur les araignées pour les attraper !";
+        }
+
+        #ensureAudio() {
+          if (!this.#audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.#audioCtx = new AudioCtx();
+          }
+          if (this.#audioCtx.state === "suspended") {
+            this.#audioCtx.resume();
+          }
+          if (this.#musicEnabled && !this.#musicTimer) {
+            this.#startMusic();
+          }
+          return this.#audioCtx;
+        }
+
+        #startMusic() {
+          if (this.#musicTimer || !this.#audioCtx) return;
+          // Thème héroïque inspiré de Spider-Man (16 pas en boucle)
+          const bassNotes = [
+            130.81, 0, 155.56, 130.81,
+            196.00, 0, 155.56, 130.81,
+            174.61, 0, 196.00, 174.61,
+            155.56, 146.83, 130.81, 0
+          ];
+          const leadNotes = [
+            261.63, 311.13, 392.00, 0,
+            369.99, 349.23, 311.13, 261.63,
+            349.23, 392.00, 466.16, 0,
+            392.00, 349.23, 311.13, 261.63
+          ];
+
+          // Thème Spider-Sense façon Spider-Verse (tension + picotement)
+          const senseBass = [
+            98.00, 0, 98.00, 0,
+            103.83, 0, 92.50, 0,
+            98.00, 0, 116.54, 0,
+            103.83, 98.00, 92.50, 0
+          ];
+          const senseTingle = [
+            987.77, 1046.50, 0, 1318.51,
+            1244.51, 0, 987.77, 1174.66,
+            1046.50, 0, 1396.91, 1318.51,
+            0, 1244.51, 1046.50, 987.77
+          ];
+
+          const playStep = () => {
+            if (!this.#audioCtx || !this.#musicEnabled) return;
+            const now = this.#audioCtx.currentTime;
+            const step = this.#musicStep % 16;
+            this.#musicStep += 1;
+
+            if (this.#spiderSense) {
+              const sBass = senseBass[step];
+              if (sBass > 0) {
+                const osc = this.#audioCtx.createOscillator();
+                const filter = this.#audioCtx.createBiquadFilter();
+                const gain = this.#audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(sBass, now);
+                osc.frequency.exponentialRampToValueAtTime(sBass * 0.94, now + 0.16);
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(420, now);
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.#audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+              }
+
+              const tingle = senseTingle[step];
+              if (tingle > 0) {
+                const osc = this.#audioCtx.createOscillator();
+                const gain = this.#audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(tingle, now);
+                osc.frequency.linearRampToValueAtTime(tingle * 1.03, now + 0.12);
+                gain.gain.setValueAtTime(0.055, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                osc.connect(gain);
+                gain.connect(this.#audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.16);
+              }
+              return;
+            }
+
+            const bass = bassNotes[step];
+            if (bass > 0) {
+              const osc = this.#audioCtx.createOscillator();
+              const gain = this.#audioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(bass, now);
+              gain.gain.setValueAtTime(0.08, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+              osc.connect(gain);
+              gain.connect(this.#audioCtx.destination);
+              osc.start(now);
+              osc.stop(now + 0.18);
+            }
+
+            const lead = leadNotes[step];
+            if (lead > 0) {
+              const osc = this.#audioCtx.createOscillator();
+              const filter = this.#audioCtx.createBiquadFilter();
+              const gain = this.#audioCtx.createGain();
+              osc.type = "sawtooth";
+              osc.frequency.setValueAtTime(lead, now);
+              filter.type = "lowpass";
+              filter.frequency.setValueAtTime(1400, now);
+              gain.gain.setValueAtTime(0.045, now);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+              osc.connect(filter);
+              filter.connect(gain);
+              gain.connect(this.#audioCtx.destination);
+              osc.start(now);
+              osc.stop(now + 0.17);
+            }
+          };
+
+          playStep();
+          this.#musicTimer = setInterval(playStep, 190);
+        }
+
+        #stopMusic() {
+          if (this.#musicTimer) {
+            clearInterval(this.#musicTimer);
+            this.#musicTimer = null;
+          }
+        }
+
+        #playWebSound() {
+          const ctx = this.#ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.08);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+
+        #playSpiderScream() {
+          const ctx = this.#ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Cri aigu descendant façon "NOOON !"
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          const gain = ctx.createGain();
+
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(860, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.42);
+
+          lfo.frequency.setValueAtTime(24, now);
+          lfoGain.gain.setValueAtTime(35, now);
+          lfo.connect(lfoGain);
+          lfoGain.connect(osc.frequency);
+
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          lfo.start(now);
+          osc.start(now);
+          lfo.stop(now + 0.46);
+          osc.stop(now + 0.46);
+        }
+
+        #playLandingSlam() {
+          const ctx = this.#ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Gros impact grave d'atterrissage
+          const sub = ctx.createOscillator();
+          const subGain = ctx.createGain();
+          sub.type = "triangle";
+          sub.frequency.setValueAtTime(160, now);
+          sub.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+          subGain.gain.setValueAtTime(0.32, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          sub.connect(subGain);
+          subGain.connect(ctx.destination);
+          sub.start(now);
+          sub.stop(now + 0.26);
+
+          // Claquement sec (bruit blanc filtré)
+          const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(950, now);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.28, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(ctx.destination);
+          noise.start(now);
+        }
+
+        #bindEvents() {
+          this.#canvas.addEventListener("pointerdown", (e) => {
+            if (this.#finaleShown) return;
+            this.#ensureAudio();
+            const rect = this.#canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            this.#shootWeb(x, y);
+          });
+
+          this.#senseBtn.addEventListener("click", () => {
+            this.#ensureAudio();
+            this.#spiderSense = !this.#spiderSense;
+            this.#senseBtn.classList.toggle("active", this.#spiderSense);
+            this.#senseBtn.textContent = this.#spiderSense
+              ? "Couper Spider-Sens"
+              : "Activer Spider-Sens";
+            this.#senseBubble.classList.toggle("tingle", this.#spiderSense);
+            const pool = SpideyWebToy.#senseMessages;
+            this.#senseBubble.textContent = this.#spiderSense
+              ? pool[Math.floor(Math.random() * pool.length)]
+              : "Spider-Sens en pause. Toujours rien à signaler.";
+          });
+
+          this.#musicBtn.addEventListener("click", () => {
+            this.#musicEnabled = !this.#musicEnabled;
+            this.#musicBtn.classList.toggle("muted", !this.#musicEnabled);
+            this.#musicBtn.textContent = this.#musicEnabled ? "Musique : ON" : "Musique : OFF";
+            if (this.#musicEnabled) {
+              this.#ensureAudio();
+              this.#startMusic();
+            } else {
+              this.#stopMusic();
+            }
+          });
+
+          this.#shadow.getElementById("clear-btn").addEventListener("click", () => {
+            this.#resetGame();
+          });
+
+          window.addEventListener("resize", () => {
+            this.#resizeCanvas();
+          });
+        }
+
+        #shootWeb(x, y) {
+          this.#webCount += 1;
+          this.#counterEl.textContent = String(this.#webCount);
+          this.#playWebSound();
+
+          const w = this.#canvas.clientWidth || 600;
+          const h = this.#canvas.clientHeight || 280;
+          const originX = x < w / 2 ? 0 : w;
+          const originY = h;
+
+          // Supprime les toiles précédentes à chaque tir
+          this.#webs = [{
+            ox: originX,
+            oy: originY,
+            x,
+            y,
+            alpha: 1,
+            radius: 14 + Math.random() * 10
+          }];
+
+          let hitTarget = false;
+          for (const t of this.#targets) {
+            if (t.pulling) continue;
+            const dist = Math.hypot(t.x - x, t.y - y);
+            if (dist <= t.r + 18) {
+              hitTarget = true;
+              t.pulling = true;
+              t.entering = false;
+              this.#playSpiderScream();
+            }
+          }
+
+          if (!hitTarget) {
+            const phrases = SpideyWebToy.#phrases;
+            this.#popups.push({
+              x,
+              y: Math.max(26, y - 10),
+              text: phrases[Math.floor(Math.random() * phrases.length)],
+              life: 38,
+              color: "#e62429"
+            });
+          }
+        }
+
+        #showSpidermanFinale() {
+          this.#finaleShown = true;
+          this.#webs = [];
+          this.#senseBubble.style.display = "none";
+          this.#finaleEl.classList.add("visible");
+          setTimeout(() => this.#playLandingSlam(), 190);
+        }
+
+        #loop() {
+          const w = this.#canvas.clientWidth || 600;
+          const h = this.#canvas.clientHeight || 280;
+          const ctx = this.#ctx;
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Grille légère façon plan de bande dessinée
+          ctx.strokeStyle = "rgba(19, 54, 136, 0.12)";
+          ctx.lineWidth = 1;
+          for (let gx = 0; gx < w; gx += 32) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.lineTo(gx, h);
+            ctx.stroke();
+          }
+          for (let gy = 0; gy < h; gy += 32) {
+            ctx.beginPath();
+            ctx.moveTo(0, gy);
+            ctx.lineTo(w, gy);
+            ctx.stroke();
+          }
+
+          // Ondes du Spider-Sens
+          if (this.#spiderSense) {
+            const t = performance.now() / 220;
+            ctx.save();
+            ctx.strokeStyle = "rgba(230, 36, 41, 0.45)";
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 3; i++) {
+              const r = ((t * 25 + i * 45) % 140) + 12;
+              ctx.beginPath();
+              ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // Toile du tir en cours (disparaît vite et est remplacée à chaque tir)
+          this.#webs = this.#webs.filter((web) => web.alpha > 0.02);
+          for (const web of this.#webs) {
+            ctx.save();
+            ctx.globalAlpha = web.alpha;
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(web.ox, web.oy);
+            ctx.lineTo(web.x, web.y);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#0b0d17";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(web.ox, web.oy);
+            ctx.lineTo(web.x, web.y);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            for (let a = 0; a < 6; a++) {
+              const ang = (Math.PI / 3) * a;
+              ctx.beginPath();
+              ctx.moveTo(web.x, web.y);
+              ctx.lineTo(
+                web.x + Math.cos(ang) * web.radius,
+                web.y + Math.sin(ang) * web.radius
+              );
+              ctx.stroke();
+            }
+            ctx.beginPath();
+            ctx.arc(web.x, web.y, web.radius * 0.55, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            web.alpha -= 0.03;
+          }
+
+          // Araignées
+          const remainingTargets = [];
+          let newSpawns = 0;
+
+          for (const target of this.#targets) {
+            if (target.pulling) {
+              // Attirée vers le bas avec tremblement
+              target.y += 6.2;
+
+              // Fil de toile qui la tire vers le bas
+              ctx.save();
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 3.5;
+              ctx.beginPath();
+              ctx.moveTo(target.x, h);
+              ctx.lineTo(target.x, target.y);
+              ctx.stroke();
+              ctx.strokeStyle = "#0b0d17";
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(target.x, h);
+              ctx.lineTo(target.x, target.y);
+              ctx.stroke();
+              ctx.restore();
+
+              if (target.y >= h + target.r) {
+                this.#caughtCount += 1;
+                this.#caughtEl.textContent = String(this.#caughtCount);
+                if (this.#spawnedCount < this.#totalSpiders) {
+                  this.#spawnedCount += 1;
+                  newSpawns += 1;
+                }
+                continue;
+              }
+            } else {
+              target.x += target.vx;
+              target.y += target.vy;
+              if (target.x < target.r || target.x > w - target.r) target.vx *= -1;
+              if (target.entering) {
+                if (target.y >= target.r + 12) {
+                  target.entering = false;
+                }
+              } else if (target.y < target.r || target.y > h - target.r) {
+                target.vy *= -1;
+              }
+            }
+
+            remainingTargets.push(target);
+
+            const shakeX = target.pulling ? Math.sin(performance.now() * 0.09) * 3.5 : 0;
+
+            ctx.save();
+            ctx.translate(target.x + shakeX, target.y);
+
+            // Pattes
+            ctx.strokeStyle = "#0b0d17";
+            ctx.lineWidth = 2.5;
+            for (const side of [-1, 1]) {
+              for (const dy of [-7, 0, 7]) {
+                ctx.beginPath();
+                ctx.moveTo(side * 10, dy);
+                ctx.lineTo(side * 21, dy + (dy === 0 ? -2 : dy > 0 ? 5 : -5));
+                ctx.stroke();
+              }
+            }
+
+            // Corps
+            ctx.fillStyle = target.pulling ? "#ffd600" : "#e62429";
+            ctx.strokeStyle = "#0b0d17";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, target.r - 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Yeux blancs façon Spider-Man (écarquillés si elle crie)
+            ctx.fillStyle = "#ffffff";
+            if (target.pulling) {
+              ctx.beginPath();
+              ctx.arc(-5, -3, 4.2, 0, Math.PI * 2);
+              ctx.arc(5, -3, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+              // Bouche qui crie
+              ctx.fillStyle = "#0b0d17";
+              ctx.beginPath();
+              ctx.ellipse(0, 6, 3.5, 4.5, 0, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.ellipse(-5, -2, 3.5, 5, -0.3, 0, Math.PI * 2);
+              ctx.ellipse(5, -2, 3.5, 5, 0.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Bulle "NON !!" quand elle est attirée vers le bas
+            if (target.pulling) {
+              ctx.font = "900 13px 'Trebuchet MS', sans-serif";
+              const label = "NON !!";
+              const bw = 54;
+              const bh = 22;
+              const bx = -bw / 2;
+              const by = -target.r - 24;
+
+              ctx.fillStyle = "#ffffff";
+              ctx.strokeStyle = "#0b0d17";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.roundRect(bx, by, bw, bh, 8);
+              ctx.fill();
+              ctx.stroke();
+
+              ctx.fillStyle = "#e62429";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(label, 0, by + bh / 2 + 1);
+            }
+
+            ctx.restore();
+          }
+
+          for (let i = 0; i < newSpawns; i++) {
+            remainingTargets.push(this.#createSpider(true));
+          }
+          this.#targets = remainingTargets;
+
+          if (!this.#finaleShown && this.#targets.length === 0 && this.#caughtCount >= this.#totalSpiders) {
+            this.#showSpidermanFinale();
+          }
+
+          // Onomatopées façon comics
+          this.#popups = this.#popups.filter((p) => p.life > 0);
+          for (const p of this.#popups) {
+            p.y -= 0.7;
+            p.life -= 1;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, p.life / 15);
+            ctx.font = "900 16px 'Trebuchet MS', sans-serif";
+            ctx.textAlign = "center";
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#0b0d17";
+            ctx.strokeText(p.text, p.x, p.y);
+            ctx.fillStyle = p.color;
+            ctx.fillText(p.text, p.x, p.y);
+            ctx.restore();
+          }
+
+          this.#rafId = requestAnimationFrame(() => this.#loop());
+        }
+      }
+
+      if (!customElements.get("spidey-web-toy")) {
+        customElements.define("spidey-web-toy", SpideyWebToy);
+      }
+    })();
+  </script>
+</body>
+</html>
