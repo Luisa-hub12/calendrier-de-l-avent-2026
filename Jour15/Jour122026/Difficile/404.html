@@ -167,6 +167,14 @@
         #senseBtn;
         #musicBtn;
         #finaleEl;
+        #finaleTimerEl;
+        #finaleProgressEl;
+        #finaleMsgEl;
+        #codaBtnEl;
+        #retryBtnEl;
+        #finaleInterval = null;
+        #finaleTimeLeft = 10;
+        #screamNodes = null;
         #webs = [];
         #targets = [];
         #popups = [];
@@ -220,6 +228,8 @@
             cancelAnimationFrame(this.#rafId);
             this.#rafId = null;
           }
+          this.#stopFinaleTimer();
+          this.#stopSpidermanScream();
           this.#stopMusic();
           if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
@@ -499,10 +509,179 @@
                 100% { opacity: 0; transform: translate(-50%, -22px) scale(1.25); }
               }
 
+              .spidey-scream-tag {
+                display: none;
+                position: absolute;
+                top: -16px;
+                left: -68px;
+                background: #ffd600;
+                color: #e62429;
+                border: 3px solid #0b0d17;
+                border-radius: 10px;
+                padding: 0.15rem 0.45rem;
+                font-size: 0.78rem;
+                font-weight: 900;
+                letter-spacing: 0.04em;
+                box-shadow: 2px 2px 0 #0b0d17;
+                transform: rotate(-10deg);
+                white-space: nowrap;
+                z-index: 13;
+              }
+
+              .spidey-finale.screaming .spidey-scream-tag,
+              .spidey-finale.too-late .spidey-scream-tag {
+                display: block;
+                animation: screamShake 0.18s ease-in-out infinite alternate;
+              }
+
+              .spidey-finale.screaming .spidey-hero-svg,
+              .spidey-finale.too-late .spidey-hero-svg {
+                animation: spideyPanic 0.14s ease-in-out infinite alternate;
+              }
+
+              @keyframes screamShake {
+                from { transform: rotate(-12deg) scale(1); }
+                to { transform: rotate(-6deg) scale(1.1); }
+              }
+
+              @keyframes spideyPanic {
+                from { transform: translateX(-2px) rotate(-2deg); }
+                to { transform: translateX(2px) rotate(2deg); }
+              }
+
               .finale-actions {
-                margin-top: 0.5rem;
+                margin-top: 0.45rem;
                 display: flex;
                 justify-content: center;
+                gap: 0.5rem;
+              }
+
+              .finale-timer-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.5rem;
+                margin-bottom: 0.35rem;
+              }
+
+              .urgent-tag {
+                background: #e62429;
+                color: #ffffff;
+                border: 2px solid #0b0d17;
+                border-radius: 999px;
+                padding: 0.1rem 0.55rem;
+                font-size: 0.74rem;
+                font-weight: 900;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                animation: urgentBlink 0.6s ease-in-out infinite alternate;
+              }
+
+              .finale-timer {
+                font-size: 1rem;
+                font-weight: 900;
+                color: #e62429;
+                background: #ffd600;
+                border: 2px solid #0b0d17;
+                border-radius: 8px;
+                padding: 0.08rem 0.5rem;
+                min-width: 3.1rem;
+              }
+
+              .finale-progress-track {
+                width: 100%;
+                height: 8px;
+                background: #e2e8f0;
+                border: 2px solid #0b0d17;
+                border-radius: 999px;
+                overflow: hidden;
+                margin-bottom: 0.45rem;
+              }
+
+              .finale-progress-fill {
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, #e62429, #ffd600);
+                transition: width 0.25s linear;
+              }
+
+              @keyframes urgentBlink {
+                from { transform: scale(1); }
+                to { transform: scale(1.07); }
+              }
+
+              @keyframes urgentPulse {
+                0%, 100% { transform: scale(1); box-shadow: 3px 3px 0 #0b0d17, 0 0 0 0 rgba(230, 36, 41, 0.7); }
+                50% { transform: scale(1.05); box-shadow: 3px 3px 0 #0b0d17, 0 0 0 8px rgba(230, 36, 41, 0); }
+              }
+
+              .spidey-finale.critical .spidey-speech {
+                border-color: #e62429;
+                background: #fff5f5;
+              }
+
+              .spidey-finale.critical .finale-timer {
+                background: #e62429;
+                color: #ffffff;
+                animation: urgentBlink 0.3s ease-in-out infinite alternate;
+              }
+
+              .spidey-finale.too-late {
+                background: rgba(230, 36, 41, 0.28);
+                animation: arenaSlam 0.35s ease;
+              }
+
+              @keyframes arenaSlam {
+                0%, 100% { transform: translate(0, 0); }
+                20% { transform: translate(-5px, 3px); }
+                40% { transform: translate(5px, -3px); }
+                60% { transform: translate(-4px, -2px); }
+                80% { transform: translate(4px, 2px); }
+              }
+
+              .spidey-finale.too-late .spidey-speech {
+                border-color: #e62429;
+                background: #ffe4e6;
+              }
+
+              .spidey-finale.too-late .urgent-tag {
+                animation: none;
+                background: #0b0d17;
+              }
+
+              .doc-ock-wrap {
+                position: absolute;
+                top: 6px;
+                right: 8px;
+                width: 145px;
+                height: 145px;
+                pointer-events: none;
+                z-index: 1;
+                opacity: calc(0.15 + var(--ock-progress, 0) * 0.85);
+                transform:
+                  translate(
+                    calc((1 - var(--ock-progress, 0)) * 95px),
+                    calc((1 - var(--ock-progress, 0)) * -60px)
+                  )
+                  scale(calc(0.45 + var(--ock-progress, 0) * 0.65));
+                transition: transform 0.85s linear, opacity 0.5s ease;
+                filter: drop-shadow(3px 3px 0 #0b0d17);
+              }
+
+              .spidey-finale.too-late .doc-ock-wrap {
+                top: 50%;
+                right: 12px;
+                opacity: 1;
+                transform: translate(0, -50%) scale(1.22);
+                z-index: 12;
+              }
+
+              .spidey-speech {
+                z-index: 11;
+              }
+
+              .spidey-landing-zone {
+                z-index: 5;
               }
 
               .btn-coda {
@@ -519,6 +698,7 @@
                 border-radius: 10px;
                 box-shadow: 3px 3px 0 #0b0d17;
                 transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+                animation: urgentPulse 0.9s ease-in-out infinite;
               }
 
               .btn-coda:hover {
@@ -528,6 +708,24 @@
               .btn-coda:active {
                 transform: translate(2px, 2px);
                 box-shadow: 1px 1px 0 #0b0d17;
+              }
+
+              .btn-coda.disabled {
+                pointer-events: none;
+                opacity: 0.45;
+                text-decoration: line-through;
+                animation: none;
+                background: #cbd5e1;
+              }
+
+              .btn-retry {
+                display: none;
+                background: #e62429;
+                color: #ffffff;
+              }
+
+              .spidey-finale.too-late .btn-retry {
+                display: inline-block;
               }
             </style>
 
@@ -554,16 +752,59 @@
                 </div>
 
                 <div id="spidey-finale" class="spidey-finale" role="dialog" aria-live="polite">
+                  <!-- Docteur Octopus qui s'approche pendant le compte à rebours -->
+                  <div class="doc-ock-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 160 150">
+                      <!-- Tentacules mécaniques -->
+                      <path d="M55 92 Q18 70 10 30" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M55 92 Q18 70 10 30" fill="none" stroke="#0b0d17" stroke-width="10" stroke-dasharray="6 7" stroke-linecap="round"/>
+                      <path d="M105 92 Q142 70 150 30" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M105 92 Q142 70 150 30" fill="none" stroke="#0b0d17" stroke-width="10" stroke-dasharray="6 7" stroke-linecap="round"/>
+                      <path d="M52 104 Q16 112 12 138" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M52 104 Q16 112 12 138" fill="none" stroke="#0b0d17" stroke-width="10" stroke-dasharray="6 7" stroke-linecap="round"/>
+                      <path d="M108 104 Q144 112 148 138" fill="none" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M108 104 Q144 112 148 138" fill="none" stroke="#0b0d17" stroke-width="10" stroke-dasharray="6 7" stroke-linecap="round"/>
+                      <!-- Pinces rouges au bout des tentacules -->
+                      <circle cx="10" cy="28" r="7" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <circle cx="150" cy="28" r="7" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <circle cx="12" cy="138" r="7" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <circle cx="148" cy="138" r="7" fill="#e62429" stroke="#0b0d17" stroke-width="3"/>
+                      <!-- Corps / manteau vert & armure jaune -->
+                      <path d="M52 74 L108 74 L114 134 L46 134 Z" fill="#15803d" stroke="#0b0d17" stroke-width="4" stroke-linejoin="round"/>
+                      <path d="M62 74 L98 74 L94 116 L66 116 Z" fill="#ffd600" stroke="#0b0d17" stroke-width="3"/>
+                      <!-- Tête & coupe au bol -->
+                      <circle cx="80" cy="50" r="22" fill="#fed7aa" stroke="#0b0d17" stroke-width="3.5"/>
+                      <path d="M57 46 Q60 22 80 22 Q100 22 103 46 Q90 36 80 38 Q70 36 57 46 Z" fill="#451a03" stroke="#0b0d17" stroke-width="3"/>
+                      <!-- Lunettes rondes de Doc Ock -->
+                      <circle cx="71" cy="50" r="7.5" fill="#1e293b" stroke="#0b0d17" stroke-width="3"/>
+                      <circle cx="89" cy="50" r="7.5" fill="#1e293b" stroke="#0b0d17" stroke-width="3"/>
+                      <line x1="78.5" y1="50" x2="81.5" y2="50" stroke="#0b0d17" stroke-width="3"/>
+                      <circle cx="69" cy="48" r="2" fill="#ef4444"/>
+                      <circle cx="87" cy="48" r="2" fill="#ef4444"/>
+                      <!-- Rictus -->
+                      <path d="M71 62 Q80 68 89 62" fill="none" stroke="#0b0d17" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+
                   <div class="spidey-speech">
-                    <div>
-                      Merci de les avoir tous attrapé mais je pense que tu t'es trompé de chemin, dirige toi vers le droit chemin.
+                    <div class="finale-timer-bar">
+                      <span class="urgent-tag" id="urgent-tag">⚠️ DÉPÊCHE-TOI !</span>
+                      <span id="finale-timer" class="finale-timer">10s</span>
+                    </div>
+                    <div class="finale-progress-track">
+                      <div id="finale-progress" class="finale-progress-fill"></div>
+                    </div>
+                    <div id="finale-msg">
+                      Bravo ! Mais VITE, clique pour revenir sur le droit chemin avant que Docteur Octopus n'arrive !
                     </div>
                     <div class="finale-actions">
-                      <a href="https://www.coda.school/" class="btn-coda">Aller sur le droit chemin →</a>
+                      <a href="https://www.coda.school/" id="coda-btn" class="btn-coda">VITE ! Aller sur le droit chemin →</a>
+                      <button type="button" id="retry-btn" class="btn-retry">Réessayer</button>
                     </div>
                   </div>
                   <div class="spidey-landing-zone">
                     <span class="spidey-impact">CLAC !</span>
+                    <span class="spidey-scream-tag" aria-hidden="true">NOOOON !!</span>
                     <!-- Spider-Man du mème en pose d'atterrissage -->
                     <svg class="spidey-hero-svg" viewBox="0 0 120 110" aria-hidden="true">
                       <!-- Ombre au sol -->
@@ -613,6 +854,11 @@
           this.#senseBtn = this.#shadow.getElementById("sense-btn");
           this.#musicBtn = this.#shadow.getElementById("music-btn");
           this.#finaleEl = this.#shadow.getElementById("spidey-finale");
+          this.#finaleTimerEl = this.#shadow.getElementById("finale-timer");
+          this.#finaleProgressEl = this.#shadow.getElementById("finale-progress");
+          this.#finaleMsgEl = this.#shadow.getElementById("finale-msg");
+          this.#codaBtnEl = this.#shadow.getElementById("coda-btn");
+          this.#retryBtnEl = this.#shadow.getElementById("retry-btn");
         }
 
         #setupArena() {
@@ -651,7 +897,19 @@
           this.#webCount = 0;
           this.#caughtCount = 0;
           this.#finaleShown = false;
-          this.#finaleEl.classList.remove("visible");
+          this.#stopFinaleTimer();
+          this.#stopSpidermanScream();
+          this.#finaleTimeLeft = 10;
+          this.#finaleEl.classList.remove("visible", "critical", "screaming", "too-late");
+          this.#finaleEl.style.setProperty("--ock-progress", "0");
+          this.#finaleTimerEl.textContent = "10s";
+          this.#finaleProgressEl.style.width = "100%";
+          this.#shadow.getElementById("urgent-tag").textContent = "⚠️ DÉPÊCHE-TOI !";
+          this.#finaleMsgEl.textContent =
+            "Bravo ! Mais VITE, clique pour revenir sur le droit chemin avant que Docteur Octopus n'arrive !";
+          this.#codaBtnEl.classList.remove("disabled");
+          this.#codaBtnEl.removeAttribute("aria-disabled");
+          this.#codaBtnEl.removeAttribute("tabindex");
           if ("speechSynthesis" in window) {
             window.speechSynthesis.cancel();
           }
@@ -904,6 +1162,130 @@
           }
         }
 
+        #playCountdownBeep(critical = false) {
+          const ctx = this.#ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = critical ? "square" : "triangle";
+          osc.frequency.setValueAtTime(critical ? 980 : 620, now);
+          gain.gain.setValueAtTime(critical ? 0.08 : 0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+
+        #playDocOckArrival() {
+          const ctx = this.#ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          // Alarme grave de défaite
+          [220, 185, 146.83].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.28, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.18);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.19);
+          });
+        }
+
+        #stopSpidermanScream() {
+          if (this.#screamNodes) {
+            for (const node of this.#screamNodes) {
+              try {
+                node.stop();
+              } catch {
+                // Déjà arrêté
+              }
+            }
+            this.#screamNodes = null;
+          }
+        }
+
+        #playSpidermanScream() {
+          this.#stopSpidermanScream();
+          const ctx = this.#ensureAudio();
+          if (ctx) {
+            const now = ctx.currentTime;
+            const duration = 3.05;
+
+            // Cri grave et puissant ("NOOOON !") au volume maximal pendant 3s
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+            const compressor = ctx.createDynamicsCompressor();
+            const masterGain = ctx.createGain();
+
+            osc1.type = "sawtooth";
+            osc1.frequency.setValueAtTime(145, now);
+            osc1.frequency.linearRampToValueAtTime(215, now + 0.45);
+            osc1.frequency.linearRampToValueAtTime(135, now + duration);
+
+            osc2.type = "sawtooth";
+            osc2.frequency.setValueAtTime(290, now);
+            osc2.frequency.linearRampToValueAtTime(430, now + 0.45);
+            osc2.frequency.linearRampToValueAtTime(270, now + duration);
+
+            lfo.frequency.setValueAtTime(7, now);
+            lfoGain.gain.setValueAtTime(8, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc1.frequency);
+            lfoGain.connect(osc2.frequency);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(850, now);
+            filter.Q.setValueAtTime(2.0, now);
+
+            compressor.threshold.setValueAtTime(-12, now);
+            compressor.ratio.setValueAtTime(12, now);
+
+            masterGain.gain.setValueAtTime(0.01, now);
+            masterGain.gain.linearRampToValueAtTime(1.0, now + 0.08);
+            masterGain.gain.setValueAtTime(1.0, now + duration - 0.12);
+            masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(compressor);
+            compressor.connect(masterGain);
+            masterGain.connect(ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            lfo.start(now);
+            osc1.stop(now + duration);
+            osc2.stop(now + duration);
+            lfo.stop(now + duration);
+
+            this.#screamNodes = [osc1, osc2, lfo];
+          }
+
+          if ("speechSynthesis" in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const utterance = new SpeechSynthesisUtterance("NOOOOOON !");
+              utterance.lang = "fr-FR";
+              utterance.pitch = 0.72;
+              utterance.rate = 0.55;
+              utterance.volume = 1;
+              window.speechSynthesis.speak(utterance);
+            } catch {
+              // Ignore si la synthèse vocale est bloquée par le navigateur
+            }
+          }
+        }
+
         #bindEvents() {
           this.#canvas.addEventListener("pointerdown", (e) => {
             if (this.#finaleShown) return;
@@ -941,6 +1323,10 @@
           });
 
           this.#shadow.getElementById("clear-btn").addEventListener("click", () => {
+            this.#resetGame();
+          });
+
+          this.#retryBtnEl.addEventListener("click", () => {
             this.#resetGame();
           });
 
@@ -993,6 +1379,58 @@
           }
         }
 
+        #stopFinaleTimer() {
+          if (this.#finaleInterval) {
+            clearInterval(this.#finaleInterval);
+            this.#finaleInterval = null;
+          }
+        }
+
+        #startFinaleCountdown() {
+          this.#stopFinaleTimer();
+          const total = 10;
+          this.#finaleTimeLeft = total;
+          this.#finaleTimerEl.textContent = `${total}s`;
+          this.#finaleProgressEl.style.width = "100%";
+          this.#finaleEl.style.setProperty("--ock-progress", "0");
+
+          this.#finaleInterval = setInterval(() => {
+            this.#finaleTimeLeft -= 1;
+            const left = Math.max(0, this.#finaleTimeLeft);
+            const progress = (total - left) / total;
+
+            this.#finaleTimerEl.textContent = `${left}s`;
+            this.#finaleProgressEl.style.width = `${(left / total) * 100}%`;
+            this.#finaleEl.style.setProperty("--ock-progress", progress.toFixed(3));
+
+            if (left > 0 && left <= 5) {
+              this.#finaleEl.classList.add("critical");
+              this.#playCountdownBeep(true);
+            } else if (left > 5) {
+              this.#playCountdownBeep(false);
+            }
+
+            if (left === 3) {
+              this.#finaleEl.classList.add("screaming");
+              this.#playSpidermanScream();
+            }
+
+            if (left <= 0) {
+              this.#stopFinaleTimer();
+              this.#stopSpidermanScream();
+              this.#finaleEl.classList.remove("critical", "screaming");
+              this.#finaleEl.classList.add("too-late");
+              this.#shadow.getElementById("urgent-tag").textContent = "🐙 TROP TARD !";
+              this.#finaleMsgEl.textContent =
+                "Docteur Octopus est arrivé ! C'est trop tard, le droit chemin est bloqué !";
+              this.#codaBtnEl.classList.add("disabled");
+              this.#codaBtnEl.setAttribute("aria-disabled", "true");
+              this.#codaBtnEl.setAttribute("tabindex", "-1");
+              this.#playDocOckArrival();
+            }
+          }, 1000);
+        }
+
         #showSpidermanFinale() {
           this.#finaleShown = true;
           this.#webs = [];
@@ -1000,6 +1438,7 @@
           this.#finaleEl.classList.add("visible");
           setTimeout(() => this.#playLandingSlam(), 190);
           setTimeout(() => this.#playWellPlayed(), 420);
+          this.#startFinaleCountdown();
         }
 
         #loop() {
