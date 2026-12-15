@@ -19,6 +19,24 @@ function distance(a, b) {
   return Math.sqrt((a.x-b.x)**2 + (a.y-b.y)**2);
 }
 
+function isPremium(req) {
+  const fromQuery = req.query.premium === "true";
+
+
+  const fromHeader = req.headers["x-premium"] === "true";
+
+  const cookies = (req.headers.cookie || "").split(";").map(c => c.trim());
+
+  const fromCookie = cookies.includes("premium=true");
+
+  return fromQuery || fromHeader || fromCookie;
+
+}
+
+
+
+
+
 app.get("/api/locations", (req, res) => {
   res.json(Object.keys(locations));
 });
@@ -28,10 +46,12 @@ app.post("/api/route", (req, res) => {
   if (!locations[from] || !locations[to]) {
     return res.status(400).json({ error: "Lieu inconnu" });
   }
+  const premium = isPremium(req);
   const dist = distance(locations[from], locations[to]).toFixed(2);
   res.json({
     from,
     to,
+    tier: premium ? "PREMIUM" : "FREE",
     distance: `${dist} km`,
     duration: `${Math.ceil(dist * 2)} minutes`,
     path: [from, to]
