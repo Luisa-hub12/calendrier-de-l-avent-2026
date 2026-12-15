@@ -128,3 +128,25 @@ footer {
     font-size: 0.8rem;
     border-top: 1px solid var(--border-light);
 }
+
+.hidden {
+    display: none;
+}
+
+.ad-banner {
+    border: 1px dashed var(--christmas-gold);
+    background: rgba(139, 0, 0, 0.25);
+}
+
+.ad-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--christmas-gold);
+    margin-bottom: 0.4rem;
+}
+
+.ad-banner p {
+    margin: 0.2rem 0 0;
+}
