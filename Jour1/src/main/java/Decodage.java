@@ -16,8 +16,13 @@ public class Decodage {
 //    }
 
     public static String decode(String binary) {
-        int decimal = Integer.parseInt(binary, 2);
-        char letter = (char) decimal;
-        return String.valueOf(letter);
+        String[] blocs = binary.trim().split("\\s+");
+        StringBuilder result = new StringBuilder();
+
+        for (String bloc : blocs) {
+            int decimal = Integer.parseInt(bloc, 2);
+            result.append((char) decimal);
+        }
+        return result.toString();
     }
 }
