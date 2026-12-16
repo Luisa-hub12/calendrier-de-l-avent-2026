@@ -10,17 +10,17 @@ public class MorseDecoderTest {
 
     @Test
     void should_decode_one_simple_word() {
-        assertEquals("CACA", MorseDecoder.decode("−·−· ·− −·−· ·−"));
+        assertEquals("CACA", MorseDecoder.decode("-.-. .- -.-. .-"));
     }
 
     @Test
     void should_decode_a_sentence() {
-        assertEquals("JE SUIS ENTRAIN DE CODER", MorseDecoder.decode("·−−− ·  ··· ··− ·· ···  · −· − ·−· ·− ·· −·  −·· ·  −·−· −−− −·· · ·−·"));
+        assertEquals("JE SUIS ENTRAIN DE CODER", MorseDecoder.decode(".--- .   ... ..- .. ...   . -. - .-. .- .. -.   -.. .   -.-. --- -.. . .-."));
     }
 
     @Test
     void should_decode_if_have_espace_a_debut_et_a_la_fin_de_la_chaine() {
-        assertEquals("COUCOU", MorseDecoder.decode(" −·−· −−− ··− −·−· −−− ··− "));
+        assertEquals("COUCOU", MorseDecoder.decode(" -.-. --- ..- -.-. --- ..- "));
     }
 
     @Test
