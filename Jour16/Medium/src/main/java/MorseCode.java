@@ -17,7 +17,7 @@ public class MorseCode {
             Map.entry("~~", "M"),
             Map.entry("~*", "N"),
             Map.entry("~~~", "O"),
-            Map.entry("*~~~*", "P"),
+            Map.entry("*~~*", "P"),
             Map.entry("~~*~", "Q"),
             Map.entry("*~*", "R"),
             Map.entry("***", "S"),
