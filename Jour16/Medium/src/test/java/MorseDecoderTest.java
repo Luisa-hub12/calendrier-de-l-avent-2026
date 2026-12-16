@@ -15,7 +15,7 @@ public class MorseDecoderTest {
 
     @Test
     void should_decode_a_sentence() {
-        assertEquals("JE SUIS ENTRAIN DE CODER", MorseDecoder.decode("*~~~/*//***/**~/**/***//*/*~*/~/*~*/*~/**/~*//~**/*//~*~*/~~~/~**/*/*~*".replace("/*/*~*/~", "/*/~*/~")));
+        assertEquals("JE SUIS ENTRAIN DE CODER", MorseDecoder.decode("*~~~/*//***/**~/**/***//*/~*/~/*~*/*~/**/~*//~**/*//~*~*/~~~/~**/*/*~*"));
     }
 
     @Test
@@ -26,5 +26,10 @@ public class MorseDecoderTest {
     @Test
     void should_decode_if_have_special_code() {
         assertEquals("SOS", MorseDecoder.decode("***~~~***"));
+    }
+
+    @Test
+    void should_decode_several_lines() {
+        assertEquals("AT\nTA", MorseDecoder.decode("*~/~\n~/*~"));
     }
 }

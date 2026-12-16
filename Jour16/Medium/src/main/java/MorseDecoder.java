@@ -1,8 +1,10 @@
 public class MorseDecoder {
     public static String decode(String morse) {
-        String cleaned = morse.trim().replaceAll("\\s+", "");
-        if (cleaned.isEmpty())
+        if (morse == null || morse.isBlank()) {
             return "";
+        }
+
+        String cleaned = morse.replaceAll("\\s+", "");
         String[] words = cleaned.split("//");
         StringBuilder result = new StringBuilder();
 
@@ -19,12 +21,10 @@ public class MorseDecoder {
                     continue;
                 }
                 String decoded = MorseCode.get(letter);
-                if (decoded == null && letter.length() > 4) {
-                    decoded = MorseCode.get(letter.substring(1));
-                }
                 result.append(decoded != null ? decoded : "[" + letter + "]");
             }
         }
+
         return result.toString();
     }
 }
