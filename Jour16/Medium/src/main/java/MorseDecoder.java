@@ -1,6 +1,6 @@
 public class MorseDecoder {
     public static String decode(String morse) {
-        String cleaned = morse.trim().replaceAll("\\s+", "/");
+        String cleaned = morse.trim().replaceAll("\\s+", "");
         if (cleaned.isEmpty())
             return "";
         String[] words = cleaned.split("//");
