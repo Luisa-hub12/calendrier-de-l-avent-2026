@@ -19,6 +19,9 @@ public class MorseDecoder {
                     continue;
                 }
                 String decoded = MorseCode.get(letter);
+                if (decoded == null && letter.length() > 4) {
+                    decoded = MorseCode.get(letter.substring(1));
+                }
                 result.append(decoded != null ? decoded : "[" + letter + "]");
             }
         }
