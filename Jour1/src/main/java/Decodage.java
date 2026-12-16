@@ -17,12 +17,11 @@ public class Decodage {
 
     public static String decode(String binary) {
         String[] blocs = binary.trim().split("\\s+");
-        StringBuilder result = new StringBuilder();
+        byte[] bytes = new byte[blocs.length];
 
-        for (String bloc : blocs) {
-            int decimal = Integer.parseInt(bloc, 2);
-            result.append((char) decimal);
+        for (int i = 0; i < blocs.length; i++) {
+            bytes[i] = (byte) Integer.parseInt(blocs[i], 2);
         }
-        return result.toString();
+        return new String(bytes, StandardCharsets.UTF_8);
     }
 }
