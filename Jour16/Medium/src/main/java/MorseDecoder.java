@@ -4,7 +4,29 @@ public class MorseDecoder {
             return "";
         }
 
-        String cleaned = morse.replaceAll("\\s+", "");
+        String[] lines = morse.split("\\R");
+        StringBuilder output = new StringBuilder();
+
+        for (String line : lines) {
+            String decodedLine = decodeLine(line);
+            if (decodedLine.isEmpty()) {
+                continue;
+            }
+            if (!output.isEmpty()) {
+                output.append("\n");
+            }
+            output.append(decodedLine);
+        }
+
+        return output.toString();
+    }
+
+    private static String decodeLine(String line) {
+        String cleaned = line.replaceAll("\\s+", "");
+        if (cleaned.isEmpty()) {
+            return "";
+        }
+
         String[] words = cleaned.split("//");
         StringBuilder result = new StringBuilder();
 
