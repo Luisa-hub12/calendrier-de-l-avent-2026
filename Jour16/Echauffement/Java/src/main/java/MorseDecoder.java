@@ -1,6 +1,8 @@
 public class MorseDecoder {
     public static String decode(String morse) {
         String cleaned = morse.trim();
+        if (cleaned.isEmpty())
+            return "";
         String[] words = cleaned.split("   ");
         StringBuilder result = new StringBuilder();
 
