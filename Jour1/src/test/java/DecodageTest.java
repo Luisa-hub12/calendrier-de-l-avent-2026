@@ -21,4 +21,9 @@ public class DecodageTest {
         String result = Decodage.decode("01001000 01100101 01101100 01101100 01101111 00101100 00100000 01010111 01101111 01110010 01101100 01100100 00100001");
         assertEquals("Hello, World!", result);
     }
+    @Test
+    void should_decode_accented_characters() {
+        String result = Decodage.decode("11000011 10101001");
+        assertEquals("é", result);
+    }
 }
