@@ -76,4 +76,9 @@ class MindFlayerDetectorTest {
     void should_reject_when_energy_is_exactly_100() {
         assertThat(detector.isMindFlayerSignal("UD-##########")).isFalse();
     }
+
+    @Test
+    void should_accept_when_energy_hits_zero_during_loop() {
+        assertThat(detector.isMindFlayerSignal("UD-099999")).isTrue();
+    }
 }
