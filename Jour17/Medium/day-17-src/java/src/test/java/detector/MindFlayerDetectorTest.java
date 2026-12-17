@@ -71,4 +71,9 @@ class MindFlayerDetectorTest {
     void should_reject_invalid_char() {
         assertThat(detector.isMindFlayerSignal("UD-ABC$12")).isFalse();
     }
+
+    @Test
+    void should_reject_when_energy_is_exactly_100() {
+        assertThat(detector.isMindFlayerSignal("UD-##########")).isFalse();
+    }
 }
