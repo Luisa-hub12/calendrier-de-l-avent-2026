@@ -1,5 +1,7 @@
 package detector;
 
+import java.util.Optional;
+
 public final class MindFlayerDetector {
 
     private static final String SIGNAL_PREFIX = "UD-";
@@ -11,15 +13,17 @@ public final class MindFlayerDetector {
     private static final int MAX_ENERGY_VALUE = 100;
     private static final int MIN_ENERGY_DIGIT_ONLY = 21;
 
+    private static final char BOOST_CHAR = '#';
+    private static final char PENALTY_CHAR = '!';
+
     public boolean isMindFlayerSignal(String signal) {
-        if (!hasValidFormat(signal)) {
+        Optional<String> payloadOpt = extractValidPayload(signal);
+        if (payloadOpt.isEmpty()) {
             return false;
         }
 
-        String payload = signal.substring(SIGNAL_PREFIX.length());
         SignalStats stats = new SignalStats();
-
-        for (char c : payload.toCharArray()) {
+        for (char c : payloadOpt.get().toCharArray()) {
             if (!stats.applyChar(c)) {
                 return false;
             }
@@ -34,14 +38,12 @@ public final class MindFlayerDetector {
         return stats.matchesFinalCriteria();
     }
 
-    private boolean hasValidFormat(String signal) {
-        if (signal == null || signal.trim().isEmpty()) {
-            return false;
+    private Optional<String> extractValidPayload(String signal) {
+        if (signal == null || signal.isBlank() || !signal.startsWith(SIGNAL_PREFIX)) {
+            return Optional.empty();
         }
-        if (!signal.startsWith(SIGNAL_PREFIX)) {
-            return false;
-        }
-        return signal.length() - SIGNAL_PREFIX.length() >= MIN_PAYLOAD_LENGTH;
+        String payload = signal.substring(SIGNAL_PREFIX.length());
+        return payload.length() >= MIN_PAYLOAD_LENGTH ? Optional.of(payload) : Optional.empty();
     }
 
     private static final class SignalStats {
@@ -60,15 +62,17 @@ public final class MindFlayerDetector {
                 energy += (c - '0');
                 return true;
             }
-            if (c == '#') {
-                energy += BOOST_ENERGY;
-                return true;
-            }
-            if (c == '!') {
-                energy -= PENALTY_ENERGY;
-                return true;
-            }
-            return false;
+            return switch (c) {
+                case BOOST_CHAR -> {
+                    energy += BOOST_ENERGY;
+                    yield true;
+                }
+                case PENALTY_CHAR -> {
+                    energy -= PENALTY_ENERGY;
+                    yield true;
+                }
+                default -> false;
+            };
         }
 
         boolean isOverloaded() {
