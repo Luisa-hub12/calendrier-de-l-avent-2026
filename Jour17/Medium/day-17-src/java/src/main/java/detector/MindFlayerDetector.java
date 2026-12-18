@@ -17,34 +17,21 @@ public final class MindFlayerDetector {
         }
 
         String payload = signal.substring(SIGNAL_PREFIX.length());
-
-        int energy = INITIAL_ENERGY;
-        boolean hasAlpha = false;
-        boolean hasDigit = false;
+        SignalStats stats = new SignalStats();
 
         for (char c : payload.toCharArray()) {
-            Integer delta = computeEnergyDelta(c);
-            if (delta == null) {
+            if (!stats.applyChar(c)) {
                 return false;
             }
-
-            if (Character.isUpperCase(c)) {
-                hasAlpha = true;
-            } else if (Character.isDigit(c)) {
-                hasDigit = true;
-            }
-
-            energy += delta;
-
-            if (energy > MAX_ENERGY_VALUE) {
+            if (stats.isOverloaded()) {
                 return true;
             }
-            if (energy < MIN_ENERGY) {
+            if (stats.isDepleted()) {
                 return false;
             }
         }
 
-        return evaluateFinalEnergy(energy, hasAlpha, hasDigit);
+        return stats.matchesFinalCriteria();
     }
 
     private boolean hasValidFormat(String signal) {
@@ -57,29 +44,49 @@ public final class MindFlayerDetector {
         return signal.length() - SIGNAL_PREFIX.length() >= MIN_PAYLOAD_LENGTH;
     }
 
-    private Integer computeEnergyDelta(char c) {
-        if (Character.isUpperCase(c)) {
-            return c - 'A' + 1;
-        }
-        if (Character.isDigit(c)) {
-            return c - '0';
-        }
-        if (c == '#') {
-            return BOOST_ENERGY;
-        }
-        if (c == '!') {
-            return -PENALTY_ENERGY;
-        }
-        return null; // Caractère invalide
-    }
+    private static final class SignalStats {
+        private int energy = INITIAL_ENERGY;
+        private boolean hasAlpha = false;
+        private boolean hasDigit = false;
 
-    private boolean evaluateFinalEnergy(int energy, boolean hasAlpha, boolean hasDigit) {
-        if (hasAlpha && hasDigit) {
-            return energy % 2 == 0;
+        boolean applyChar(char c) {
+            if (Character.isUpperCase(c)) {
+                hasAlpha = true;
+                energy += (c - 'A' + 1);
+                return true;
+            }
+            if (Character.isDigit(c)) {
+                hasDigit = true;
+                energy += (c - '0');
+                return true;
+            }
+            if (c == '#') {
+                energy += BOOST_ENERGY;
+                return true;
+            }
+            if (c == '!') {
+                energy -= PENALTY_ENERGY;
+                return true;
+            }
+            return false;
         }
-        if (hasDigit) {
-            return energy > MIN_ENERGY_DIGIT_ONLY;
+
+        boolean isOverloaded() {
+            return energy > MAX_ENERGY_VALUE;
         }
-        return false;
+
+        boolean isDepleted() {
+            return energy < MIN_ENERGY;
+        }
+
+        boolean matchesFinalCriteria() {
+            if (hasAlpha && hasDigit) {
+                return energy % 2 == 0;
+            }
+            if (hasDigit) {
+                return energy > MIN_ENERGY_DIGIT_ONLY;
+            }
+            return false;
+        }
     }
 }
